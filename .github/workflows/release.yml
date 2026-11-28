@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag für das Release (z. B. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paket bauen
+        run: |
+          mkdir -p dist
+          zip -r "dist/macOS-Tahoe-Web-${TAG}.zip" . -x '.git/*' '.github/*' 'data/*' 'dist/*' 'tools/*'
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          macOS Tahoe – Web-Edition. ZIP entpacken, dann `./start.sh` (Reset: `./start.sh --reset`).
+          Voraussetzungen: Python 3.8+, für echte Apps (WhatsApp, Safari, Mail) Google Chrome oder Chromium.
+          Details siehe README.md.
+          NOTES
+          gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "macOS Tahoe Web ${TAG}" --notes-file notes.md

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>macOS</title>
+  <link rel="icon" href="data:," />
+  <link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/tahoe.css" />
+</head>
+<body>
+  <div id="brightness-overlay" aria-hidden="true"></div>
+
+  <!-- Boot -->
+  <section id="boot-screen" class="screen active" aria-label="Startvorgang">
+    <svg class="boot-logo" viewBox="0 0 170 170" aria-hidden="true"><use href="#apple-glyph"/></svg>
+    <div class="boot-track"><div class="boot-fill" id="boot-fill"></div></div>
+  </section>
+
+  <!-- Setup Assistant -->
+  <section id="setup-screen" class="screen" aria-label="Systemassistent">
+    <div class="setup-bg"></div>
+    <div id="setup-hello" class="setup-hello hidden"></div>
+    <div class="setup-panel hidden" id="setup-panel">
+      <div class="setup-content" id="setup-content"></div>
+      <div class="setup-footer" id="setup-footer">
+        <button class="btn" id="setup-back-btn" type="button">Zurück</button>
+        <span class="spacer"></span>
+        <button class="btn primary" id="setup-next-btn" type="button">Fortfahren</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login / Lock -->
+  <section id="lock-screen" class="screen" aria-label="Anmeldefenster">
+    <div class="lock-wallpaper wallpaper" id="lock-wallpaper"></div>
+    <div class="lock-status" id="lock-status"></div>
+    <div class="lock-clock">
+      <div class="lock-date" id="lock-date"></div>
+      <div class="lock-time" id="lock-time"></div>
+    </div>
+    <form id="lock-form" class="lock-user" autocomplete="off">
+      <div class="lock-name" id="lock-username"></div>
+      <div class="lock-field glass" id="lock-field">
+        <input id="lock-password-input" type="password" placeholder="Passwort eingeben" aria-label="Passwort" />
+        <button type="submit" class="lock-go" aria-label="Anmelden"></button>
+      </div>
+      <div class="lock-hint" id="lock-hint"></div>
+    </form>
+    <div class="lock-actions">
+      <button type="button" class="lock-action" id="lock-sleep-btn"><span class="lock-action-icon"></span>Ruhezustand</button>
+      <button type="button" class="lock-action" id="lock-restart-btn"><span class="lock-action-icon"></span>Neustart</button>
+      <button type="button" class="lock-action" id="lock-shutdown-btn"><span class="lock-action-icon"></span>Ausschalten</button>
+    </div>
+  </section>
+
+  <!-- Desktop -->
+  <main id="desktop-screen" class="screen" aria-label="Schreibtisch">
+    <div id="desktop-wallpaper" class="wallpaper"></div>
+    <header id="menubar" class="menubar">
+      <div class="menubar-left">
+        <button class="mb-item mb-apple" id="apple-menu-btn" type="button" aria-label="Apple-Menü">
+          <svg viewBox="0 0 170 170" width="14" height="16" aria-hidden="true"><use href="#apple-glyph"/></svg>
+        </button>
+        <button class="mb-item mb-appname" id="active-app-menu-btn" type="button">Finder</button>
+        <div id="menubar-app-menus" class="menubar-app-menus"></div>
+      </div>
+      <div class="menubar-right" id="menubar-right"></div>
+    </header>
+    <div id="desktop-icons" class="desktop-icons"></div>
+    <div id="selection-rect" class="selection-rect hidden"></div>
+    <div id="windows-layer" class="windows-layer"></div>
+    <nav id="dock-container" class="dock-container" aria-label="Dock"><div id="dock" class="dock glass"></div></nav>
+    <div id="menu-layer"></div>
+    <aside id="control-center" class="control-center hidden" aria-label="Kontrollzentrum"></aside>
+    <aside id="notification-center" class="notification-center hidden" aria-label="Mitteilungszentrale"></aside>
+    <div id="banner-stack" class="banner-stack"></div>
+    <div id="spotlight-overlay" class="spotlight-overlay hidden" role="dialog" aria-label="Spotlight">
+      <div class="spotlight-box glass">
+        <div class="spotlight-row">
+          <span class="spotlight-glass-icon"></span>
+          <input id="spotlight-input" type="text" placeholder="Spotlight-Suche" autocomplete="off" spellcheck="false" />
+        </div>
+        <div id="spotlight-results" class="spotlight-results"></div>
+      </div>
+    </div>
+    <div id="launchpad-overlay" class="launchpad-overlay hidden" aria-label="Apps">
+      <div class="launchpad-search glass"><span id="launchpad-search-icon"></span><input id="launchpad-search" type="text" placeholder="Suchen" autocomplete="off" /></div>
+      <div id="launchpad-grid" class="launchpad-grid"></div>
+    </div>
+  </main>
+
+  <div id="power-screen" class="power-screen hidden" aria-hidden="true"></div>
+  <input id="global-file-import" type="file" multiple class="hidden" />
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="apple-glyph" viewBox="0 0 170 170"><path fill="currentColor" d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.6-7.79-11.71-14.27-5.04-7.82-9.18-16.88-12.42-27.19-3.47-11.15-5.2-21.95-5.2-32.4 0-12.16 3.04-22.34 9.13-30.53 6.08-8.19 13.68-12.4 22.8-12.63 4.81 0 10.33 1.44 16.57 4.3 6.23 2.86 10.25 4.32 12.05 4.39 1.46 0 5.95-1.69 13.48-5.06 7.15-3.14 13.19-4.45 18.12-3.95 13.44 1.08 23.54 6.38 30.29 15.89-12.03 7.29-17.98 17.48-17.85 30.57.12 10.2 3.83 18.7 11.14 25.49 4.98 4.65 10.75 7.59 17.32 8.83-1.39 4.13-2.97 8.18-4.76 12.15zM119.22 31.01c0 7.98-2.92 15.44-8.74 22.36-7.03 8.21-15.52 12.95-24.72 12.2-.13-.95-.2-1.97-.2-3.07 0-7.66 3.34-15.86 9.28-22.62 2.97-3.4 6.75-6.23 11.33-8.48 4.58-2.22 8.91-3.45 12.99-3.68.05 1.12.06 2.21.06 3.29z"/></symbol>
+  </svg>
+
+  <script src="vendor/tz-lookup.js"></script>
+  <script defer src="assets/map/land.js"></script>
+  <script defer src="assets/map/cities.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/worldmap.js"></script>
+  <script defer src="js/vfs.js"></script>
+  <script defer src="js/windowManager.js"></script>
+  <script defer src="js/runtime.js"></script>
+  <script defer src="js/apps.js"></script>
+  <script defer src="js/apps2.js"></script>
+  <script defer src="js/apps3.js"></script>
+  <script defer src="js/systemUI.js"></script>
+  <script defer src="js/setup.js"></script>
+</body>
+</html>
